@@ -274,6 +274,58 @@
     }
     /* ----------------------------------------------------------------------------- */
 
+    /* ---------- News (scrollable box) ---------- */
+    .news-wrap{
+      position:relative;          /* anchors the bottom fade below */
+    }
+    .news-list{
+      list-style:none;
+      margin:0;
+      padding:0 10px 28px 0;      /* right: room for scrollbar; bottom: lets the last item scroll clear of the fade */
+      max-height:260px;           /* visible height of the box: change this to show more/fewer items */
+      overflow-y:auto;            /* scroll inside the box */
+      overscroll-behavior:contain;/* reaching the end of the list doesn't start scrolling the page */
+      scrollbar-width:thin;                              /* Firefox */
+      scrollbar-color:rgba(124,58,237,0.5) transparent;  /* Firefox */
+    }
+    .news-list::-webkit-scrollbar{ width:6px; }                                        /* Chrome/Safari/Edge */
+    .news-list::-webkit-scrollbar-thumb{ background:rgba(124,58,237,0.5); border-radius:3px; }
+    .news-list::-webkit-scrollbar-track{ background:transparent; }
+
+    .news-item{
+      display:flex;
+      gap:18px;
+      padding:12px 0;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    .news-item:first-child{ padding-top:0; }
+    .news-item:last-child{ border-bottom:none; }
+    .news-date{
+      flex:0 0 78px;              /* fixed-width date column so all texts line up */
+      color:var(--accent);
+      font-weight:600;
+      font-size:13px;
+      padding-top:2px;
+      white-space:nowrap;
+    }
+    .news-text{
+      color:var(--muted);
+      font-size:15px;
+      margin:0;
+    }
+    .news-text strong{ color:var(--text); font-weight:600; }
+
+    /* fade at the bottom, hinting that the list scrolls */
+    .news-wrap::after{
+      content:"";
+      position:absolute;
+      left:0; right:10px; bottom:0;
+      height:32px;
+      background:linear-gradient(180deg, rgba(11,18,32,0) 0%, rgba(11,18,32,0.95) 100%);
+      pointer-events:none;        /* clicks pass through to links underneath */
+    }
+    /* ----------------------------------------------------------------------------- */
+
     /* Keep the dot aligned with section title baseline */
     .section-anch {
       margin-bottom:18px;
@@ -318,6 +370,11 @@
 
       /* allow journal text to wrap under very narrow widths */
       .pub-links .journal{ white-space:normal; margin-left:6px; }
+
+      /* news box on narrow screens: shorter, date above text */
+      .news-list{ max-height:220px; }
+      .news-item{ flex-direction:column; gap:4px; }
+      .news-date{ flex:none; }
     }
 
     .muted{ color:var(--muted) }
@@ -346,6 +403,7 @@
       <nav class="nav-mini" aria-label="Quick links">
         <!-- <a href="#about">About</a> -->
         <a href="#education">Experience and Education</a>
+        <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#conferences">Conferences</a>
         <a href="#talks">Contributed talks</a>
@@ -491,6 +549,50 @@
              
             </ul>
           </div>
+        </div>
+      </section>
+
+      <!-- NEWS (scrollable box; newest first — to add news, copy an <li> block to the top) -->
+      <section id="news" class="card" aria-labelledby="news-heading">
+        <div class="section-anch">
+          <div class="dot" aria-hidden="true"></div>
+          <h2 id="news-heading" class="section">News</h2>
+        </div>
+
+        <div class="news-wrap">
+          <ul class="news-list" tabindex="0" aria-label="News items">
+
+            <li class="news-item">
+              <time class="news-date" datetime="2026-09">Sep 2026</time>
+              <p class="news-text">Started as a <strong>Postdoctoral Fellow</strong> at the Department of Applied Mathematics, Hong Kong Polytechnic University.</p>
+            </li>
+
+            <li class="news-item">
+              <time class="news-date" datetime="2026-07">Jul 2026</time>
+              <p class="news-text">Invited talk at the <strong>CMAM 2026</strong> minisymposium in Vienna. <a href="https://presentationfronzoni.github.io/cmam2026/" target="_blank" rel="noopener">Slides</a></p>
+            </li>
+
+            <li class="news-item">
+              <time class="news-date" datetime="2026-06">Jun 2026</time>
+              <p class="news-text">Contributed talk at <strong>SciCADE 2026</strong> in Edinburgh. <a href="https://presentationfronzoni.github.io/scicade2026/" target="_blank" rel="noopener">Slides</a></p>
+            </li>
+
+            <li class="news-item">
+              <time class="news-date" datetime="2026-04">Apr 2026</time>
+              <p class="news-text">New preprint: <a href="https://arxiv.org/abs/2604.13014" target="_blank" rel="noopener">Finite element approximation of an anisotropic porous medium equation with fractional pressure</a>.</p>
+            </li>
+
+            <li class="news-item">
+              <time class="news-date" datetime="2026-03">Mar 2026</time>
+              <p class="news-text">Invited talk at the PDEs and Numerical Analysis Seminar, <strong>Universidad Autónoma de Madrid</strong>.</p>
+            </li>
+
+            <li class="news-item">
+              <time class="news-date" datetime="2025-11">Nov 2025</time>
+              <p class="news-text">New preprint with F. del Teso and D. Gómez Castro: <a href="https://arxiv.org/abs/2511.01727" target="_blank" rel="noopener">Finite Elements with weighted bases for the fractional Laplacian</a>.</p>
+            </li>
+
+          </ul>
         </div>
       </section>
 
